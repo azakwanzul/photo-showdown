@@ -4,7 +4,6 @@
 :root {
   color-scheme: dark;
   --back: #101010;
-  --raised: #1c1c1c;
   --line: #333;
   --text: #f4f4f4;
   --quiet: #a3a3a3;
@@ -13,7 +12,7 @@
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--back); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
 h1 { font-size: 1.75rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 a { color: inherit; }
-button, input, textarea { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid #8ab4ff; outline-offset: 3px; }
 .quiet { color: var(--quiet); font-weight: 400; }
@@ -52,21 +51,14 @@ progress::-moz-progress-bar { background: var(--text); }
 /* Text pages */
 .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 40px 24px 72px; display: grid; gap: 24px; }
 .narrow { max-width: 460px; padding-top: 10vh; gap: 20px; }
-#summary { margin-top: 6px; overflow-wrap: anywhere; }
-#status:empty { display: none; }
-#status { overflow-wrap: anywhere; }
-.field { display: grid; gap: 8px; }
-label { font-weight: 500; }
-input, textarea { width: 100%; padding: 11px 13px; background: var(--raised); border: 1px solid #666; border-radius: 8px; }
-.main { width: 100%; padding: 13px; border: 0; border-radius: 8px; background: var(--text); color: #101010; font-weight: 600; }
+#people { margin-top: 6px; }
+.main { display: block; width: 100%; padding: 13px; border: 0; border-radius: 8px; background: var(--text); color: #101010; font-weight: 600; text-align: center; text-decoration: none; }
 .main:hover { background: #fff; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.link { border: 0; background: none; padding: 0; text-decoration: underline; }
-.links > * { padding: 6px 0; text-underline-offset: 3px; }
-details { border-top: 1px solid var(--line); padding-top: 18px; }
-details[open] summary { margin-bottom: 18px; }
-details .links { margin-top: 12px; }
-summary { cursor: pointer; width: fit-content; }
+
+/* Loading screen */
+.loading { flex: 1; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 24px 24px 72px; color: var(--quiet); text-align: center; }
+.spinner { width: 34px; height: 34px; border: 2px solid var(--line); border-top-color: var(--text); border-radius: 50%; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
 
 /* Ranking: a podium row, then the rest */
 .ranking { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 16px; }
@@ -89,4 +81,4 @@ summary { cursor: pointer; width: fit-content; }
   .ranking img, .ranking li:nth-child(-n + 3) img { height: auto; max-height: 220px; }
   .ranking li:first-child img { max-height: 420px; }
 }
-@media (prefers-reduced-motion: reduce) { .pair img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pair img { transition: none; } .spinner { animation-duration: 3s; } }

@@ -3,7 +3,7 @@
 
 Writes small, encrypted copies without location data to web/, and the list in photos.js.
 The key is kept in secret-key.txt and is part of the link you send to friends.
-Changing the photos starts a new contest: links with votes from before stop counting.
+Changing the photos starts a new contest: votes from before stop counting.
 """
 import hashlib
 import io

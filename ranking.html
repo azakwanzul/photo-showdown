@@ -17,26 +17,27 @@
     <nav aria-label="Pages"><a href="index.html">Vote</a><a href="ranking.html" aria-current="page">Ranking</a></nav>
   </header>
 
-  <main class="page" id="page" hidden>
-    <div>
-      <h1 id="title">Ranking</h1>
-      <p id="summary" class="quiet"></p>
-    </div>
-    <p id="status" role="status"></p>
-
-    <ol id="list" class="ranking"></ol>
-
-    <details id="collect">
-      <summary>Manage votes</summary>
-      <div class="field">
-        <label for="paste">Add votes from friends</label>
-        <textarea id="paste" rows="3" placeholder="Paste one or more links, or a whole chat"></textarea>
-        <p class="quiet">Opening a friend's link here adds their votes too. They are saved only in this browser.</p>
-      </div>
-      <p class="links"><button id="share" class="link">Copy link to this ranking</button><button id="clear" class="link">Remove friends' votes</button></p>
-    </details>
+  <main id="loading" class="loading" role="status">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="step">Loading…</p>
   </main>
 
+  <main id="message" class="page narrow" hidden>
+    <h1 id="heading"></h1>
+    <p id="detail"></p>
+    <a id="start" class="main" href="index.html">Start voting</a>
+    <button id="retry" class="main">Try again</button>
+  </main>
+
+  <main id="page" class="page" hidden>
+    <div>
+      <h1>Ranking</h1>
+      <p id="people" class="quiet"></p>
+    </div>
+    <ol id="list" class="ranking"></ol>
+  </main>
+
+  <script src="config.js"></script>
   <script src="photos.js"></script>
   <script src="showdown.js"></script>
   <script src="ranking.js"></script>

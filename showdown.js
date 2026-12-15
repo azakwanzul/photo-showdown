@@ -1,7 +1,6 @@
-// Shared by both pages: photos, matchups, vote links and ranking. No server involved.
+// Shared by both pages: photos, matchups and ranking
 const VOTES_EACH = 20;
 const LETTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-const BALLOT = /1\.[0-9a-f]{6}\.[0-9a-z]{8}\.[0-9a-f]+\.[0-9A-Za-z]+/g;
 
 // The photos are encrypted. The key is in the part of the link after #, which
 // browsers never send to the server. It is remembered for later visits.
@@ -101,49 +100,27 @@ function drawMatchups(count, wanted = VOTES_EACH) {
   return drawn;
 }
 
-// A ballot is { voter, name, votes: [[winner, loser], ...] }, written as short text
-// that survives being sent through chat apps: 1.<photo set>.<voter>.<name>.<votes>
-function encodeBallot(set, { voter, name, votes }) {
-  const hex = [...new TextEncoder().encode(name.trim().slice(0, 30))]
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
-  return `1.${set}.${voter}.${hex || "0"}.${votes.flat().map((i) => LETTERS[i]).join("")}`;
+// One person's votes as short text: 1.<photo set>.<voter>.0.<winner, loser, winner, loser...>
+function encodeBallot({ set, voter, votes }) {
+  return `1.${set}.${voter}.0.${votes.flat().map((i) => LETTERS[i]).join("")}`;
 }
 
-// Finds every ballot in a text, such as a link or a whole copied chat.
-function readBallots(text, { set, count }) {
-  const ballots = [];
-  let otherPhotos = 0;
-  for (const code of text.match(BALLOT) ?? []) {
-    const [, ballotSet, voter, hex, letters] = code.split(".");
-    if (ballotSet !== set) {
-      otherPhotos++;
-      continue;
-    }
-    const numbers = [...letters].map((c) => LETTERS.indexOf(c));
-    const votes = [];
-    for (let i = 0; i + 1 < numbers.length; i += 2) votes.push([numbers[i], numbers[i + 1]]);
-    const pairs = new Set(votes.map((v) => [...v].sort((a, b) => a - b).join()));
-    const valid =
-      numbers.length % 2 === 0 &&
-      votes.length <= VOTES_EACH &&
-      pairs.size === votes.length &&
-      votes.every(([w, l]) => w !== l && w < count && l < count);
-    if (!valid) continue;
-    const bytes = (hex.match(/../g) ?? []).map((h) => parseInt(h, 16));
-    ballots.push({ voter, name: new TextDecoder().decode(new Uint8Array(bytes)).slice(0, 30), votes });
-  }
-  return { ballots, otherPhotos };
-}
+const hasVoted = (ballot) =>
+  ballot?.set === PHOTOS.set && ballot.votes.length > 0 && ballot.votes.length >= ballot.matchups.length;
 
 // Best photo first. Votes are replayed in many fixed orders and averaged, so it makes
 // no difference whose votes arrive first, and the same votes always give the same ranking.
-function rank(ballots, count) {
-  const votes = [...ballots].sort((a, b) => (a.voter < b.voter ? -1 : 1)).flatMap((b) => b.votes);
+// results: [[winner, loser, times], ...]
+function rank(results, count) {
+  const votes = results
+    .filter(([w, l]) => w !== l && w < count && l < count)
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .flatMap(([w, l, times]) => Array(times).fill([w, l]));
+  const rounds = Math.max(20, Math.min(200, Math.round(1e6 / (votes.length || 1))));
   const totals = Array(count).fill(0);
   let seed = 1;
   const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-  for (let round = 0; round < 200; round++) {
+  for (let round = 0; round < rounds; round++) {
     for (let i = votes.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
       [votes[i], votes[j]] = [votes[j], votes[i]];
@@ -177,21 +154,6 @@ const store = {
     }
   },
 };
-
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const box = document.createElement("textarea");
-    box.value = text;
-    document.body.append(box);
-    box.select();
-    const done = document.execCommand("copy");
-    box.remove();
-    return done;
-  }
-}
 
 // Opening a link with another key in the same tab doesn't reload the page by itself
 addEventListener("hashchange", () => {
