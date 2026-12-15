@@ -1,0 +1,5 @@
+# Original photos stay on this Mac; only the encrypted copies in web/ are published
+/photos/
+# The key that unlocks them. Never publish it
+/secret-key.txt
+.DS_Store

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranking · Photo Showdown</title>
+  <meta name="description" content="The photo ranking.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111'/><rect x='6' y='8' width='9' height='16' rx='1.5' fill='%23fff'/><rect x='17' y='8' width='9' height='16' rx='1.5' fill='%23888'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript>This page needs JavaScript.</noscript>
+  <header class="bar">
+    <a class="brand" href="index.html">Photo Showdown</a>
+    <nav aria-label="Pages"><a href="index.html">Vote</a><a href="ranking.html" aria-current="page">Ranking</a></nav>
+  </header>
+
+  <main class="page" id="page" hidden>
+    <div>
+      <h1 id="title">Ranking</h1>
+      <p id="summary" class="quiet"></p>
+    </div>
+    <p id="status" role="status"></p>
+
+    <ol id="list" class="ranking"></ol>
+
+    <details id="collect">
+      <summary>Manage votes</summary>
+      <div class="field">
+        <label for="paste">Add votes from friends</label>
+        <textarea id="paste" rows="3" placeholder="Paste one or more links, or a whole chat"></textarea>
+        <p class="quiet">Opening a friend's link here adds their votes too. They are saved only in this browser.</p>
+      </div>
+      <p class="links"><button id="share" class="link">Copy link to this ranking</button><button id="clear" class="link">Remove friends' votes</button></p>
+    </details>
+  </main>
+
+  <script src="photos.js"></script>
+  <script src="showdown.js"></script>
+  <script src="ranking.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Showdown</title>
+  <meta name="description" content="Two photos at a time. Choose the one you prefer.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111'/><rect x='6' y='8' width='9' height='16' rx='1.5' fill='%23fff'/><rect x='17' y='8' width='9' height='16' rx='1.5' fill='%23888'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript>This page needs JavaScript.</noscript>
+  <header class="bar">
+    <a class="brand" href="index.html">Photo Showdown</a>
+    <nav aria-label="Pages"><a href="index.html" aria-current="page">Vote</a><a href="ranking.html">Ranking</a></nav>
+  </header>
+
+  <main id="vote" class="vote" hidden>
+    <div class="prompt">
+      <h1>Choose the stronger photo</h1>
+      <p id="count" aria-live="polite"></p>
+      <div class="layout" role="group" aria-label="Layout">
+        <button id="side" title="Side by side" aria-label="Side by side"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="7" height="12" rx="1"/><rect x="11" y="4" width="7" height="12" rx="1"/></svg></button>
+        <button id="stack" title="One above the other" aria-label="One above the other"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2" width="12" height="7" rx="1"/><rect x="4" y="11" width="12" height="7" rx="1"/></svg></button>
+      </div>
+    </div>
+    <progress id="progress" aria-label="Progress"></progress>
+    <div id="pair" class="pair"></div>
+  </main>
+
+  <main id="done" class="page narrow" hidden>
+    <h1>Send your votes</h1>
+    <p>You've finished voting. Your choices only count once you send them to the person who shared this page.</p>
+    <div class="field">
+      <label for="name">Your name <span class="quiet">(optional)</span></label>
+      <input id="name" maxlength="30" autocomplete="given-name">
+    </div>
+    <button id="send" class="main">Send my votes</button>
+    <p id="status" role="status"></p>
+    <p class="links"><a href="ranking.html">See your ranking</a><button id="again" class="link">Vote again</button></p>
+  </main>
+
+  <script src="photos.js"></script>
+  <script src="showdown.js"></script>
+  <script src="vote.js"></script>
+</body>
+</html>
